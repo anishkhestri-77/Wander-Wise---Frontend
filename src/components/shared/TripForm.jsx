@@ -68,7 +68,7 @@ const TripForm = ({tripData}) => {
         toast.success("Trip created successfully");
         navigate("/trips");
       }else{
-        toast.error(response.message || "Some error occured");
+        toast.error(response.data.message || "Some error occured");
       }
     }catch(error){
       toast.error(error.message || "Some error occured");
@@ -86,7 +86,7 @@ const TripForm = ({tripData}) => {
         toast.success("Trip Updated successfully");
         navigate("/trips");
       }else{
-        toast.error(response.message || "Some error occured while updating the Trips");
+        toast.error(response.data.message || "Some error occured while updating the Trips");
       }
     }catch(error){
       toast.error(error.message || "Some error occured");

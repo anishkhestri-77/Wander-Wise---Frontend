@@ -47,11 +47,11 @@ const Baggage = () => {
         toast.success("Trip deleted successfully");
         setDependency(dependency + 1);
       }else{
-        toast.error( response.message || "Error deleting trip");
+        toast.error( response.data.message || "Error deleting trip");
       }
     } catch (error) {
       console.log(error);
-      toast.error( response.message || "Error deleting trip");
+      toast.error( response.data.message || "Error deleting trip");
     }
   }
 

@@ -17,6 +17,7 @@ const AppNavbar = () => {
         {/* right part  */}
         <div className='flex items-center gap-16'>
             <nav className =' hidden md:block text-lg space-x-8'>
+                  <NavLink to={"/dashboard"} >Dashboard</NavLink>
                 <NavLink to={"/trips"} >Trips</NavLink>
                 <NavLink to={"/itinerary"} >Itinerary</NavLink>
                 <NavLink to={"/baggage"} >Baggage</NavLink>

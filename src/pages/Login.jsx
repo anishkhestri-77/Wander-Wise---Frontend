@@ -56,7 +56,7 @@ const Login = () => {
                 
                 navigate("/dashboard");
             }else{
-                toast.error(response.message || "Login Failed");
+                toast.error(response.data.message || "Login Failed");
             }
         } catch (error) {
             toast.error(error.message || "Login Failed");

@@ -16,12 +16,12 @@ const AcceptInvite = () => {
                 toast.success("Invitaion accepted successfully");
                 navigate(`/trips/${tripId}`);
             }else{
-               toast.error(response.message || "Failed to accept invite"); 
+               toast.error(response.data.message || "Failed to accept invite"); 
             }
 
 
         }catch(error){
-             toast.error(response.message || "Failed to accept invite");
+             toast.error(response.data.message || "Failed to accept invite");
         }
     }
 

@@ -33,7 +33,7 @@ const ItineraryDetails = () => {
       if (response.status == 200){
         toast.success("Itinerary deleted successfully");
       }else{
-        toast.error( response.message || "Error deleting itinerary");
+        toast.error( response.data.message || "Error deleting itinerary");
       }
     } catch (error) {
       console.log(error);

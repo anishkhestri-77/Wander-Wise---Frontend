@@ -56,7 +56,7 @@ const BaggageDetails = () => {
                 form.reset();
                 setDependency(dependency+1);
             } else {
-                toast.error(response.message || "Error creating baggage");
+                toast.error(response.data.message || "Error creating baggage");
             }
         } catch (error) {
             console.log(error);
@@ -72,7 +72,7 @@ const BaggageDetails = () => {
                 toast.success("Baggage deleted successfully");
                 setDependency(dependency+1);
             } else {
-                toast.error(response.message || "Error deleting baggage");
+                toast.error(response.data.message || "Error deleting baggage");
             }
         } catch (error) {
             console.log(error);
@@ -82,41 +82,17 @@ const BaggageDetails = () => {
 
     const onCheck = async (id, status, name) => {
         try {
-            const response = await api.patch(`/${tripId}/baggages/${id}`, {
-                completed: !status, 
-                name: name});
+            const response = await api.patch(`/${tripId}/baggages/${id}`, {completed: !status, name: name});
 
             if (response.status == 200) {
                 if(response.data.data.completed){ 
                     toast.success("Baggage packed successfully");
                 }else{
-                    toast.error("Baggage fail to check");
+                    toast.success("Baggage unpacked successfully!");
                 }
                 setDependency(dependency+1);
             } else {
-                toast.error(response.message || "Error updating baggage");
-            }
-        } catch (error) {
-            console.log(error);
-            toast.error(error.message || "Some error occured");
-        }
-    }
-
-    const onEdit = async (id, status, name) => {
-        try {
-            const response = await api.patch(`/${tripId}/baggages/${id}`, {
-                completed: !status, 
-                name: name});
-
-            if (response.status == 200) {
-                if(response.data.data.completed){ 
-                    toast.success("Baggage updated successfully");
-                }else{
-                    toast.success("Baggage fail to edit");
-                }
-                setDependency(dependency+1);
-            } else {
-                toast.error(response.message || "Error updating baggage");
+                toast.error(response.data.message || "Error updating baggage");
             }
         } catch (error) {
             console.log(error);
@@ -133,7 +109,7 @@ const BaggageDetails = () => {
                     <CardAction>
                         <Dialog>
                             <DialogTrigger >
-                                Add Baggage
+                               <Button variant="outline">Add Baggage</Button>
                             </DialogTrigger>
                             <DialogContent>
                                 <DialogHeader>

@@ -53,7 +53,7 @@ const Register = () => {
              toast.success("Account created Successfully ");
              navigate ("/login");
           }else {
-            toast.error(response.message ||"Some error occured");
+            toast.error(response.data.message ||"Some error occured");
           }
         } catch (error) {
           toast.error(error.message ||"Some error occured");

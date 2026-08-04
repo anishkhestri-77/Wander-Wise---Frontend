@@ -149,7 +149,7 @@ const navigate = useNavigate();
         toast.success("Itinerary created successfully");
         navigate("/itinerary");
       }else{
-        toast.error(response.message || "Error Created Itinerary");
+        toast.error(response.data.message || "Error Created Itinerary");
       }
     }catch(error){
       toast.error(error.message || "Some error occured");
@@ -169,7 +169,7 @@ const navigate = useNavigate();
         toast.success("Itinerary Updated successfully");
         navigate("/itinerary");
       }else{
-        toast.error(response.message || "Error Updated Itinerary");
+        toast.error(response.data.message || "Error Updated Itinerary");
       }
     }catch(error){
       toast.error(error.message || "Some error occured");

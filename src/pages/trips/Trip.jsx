@@ -44,11 +44,11 @@ const Trip = () => {
         toast.success("Trip deleted successfully");
         setDependency(dependency + 1);
       }else{
-        toast.error( response.message || "Error deleting trip");
+        toast.error( response.data.message || "Error deleting trip");
       }
     } catch (error) {
       console.log(error);
-      toast.error( response.message || "Error deleting trip");
+      toast.error( error.message || "Error deleting trip");
     }
   }
 
@@ -119,7 +119,7 @@ const Trip = () => {
         </CardContent>
 
         <CardFooter>
-          <p>Card Footer</p>
+          <p>list of all trips</p>
         </CardFooter>
       </Card>
 

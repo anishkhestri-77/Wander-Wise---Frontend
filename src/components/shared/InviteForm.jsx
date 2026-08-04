@@ -41,7 +41,7 @@ const InviteForm = ({tripId}) => {
                 toast.success("Invitation sent successfully");
                 form.reset();
             }else{
-                toast.error( response.message || "Error sending invitation");
+                toast.error( response.data.message || "Error sending invitation");
             }
         }catch(error){
             console.log(error)

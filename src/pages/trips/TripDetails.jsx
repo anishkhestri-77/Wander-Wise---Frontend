@@ -11,8 +11,17 @@ import React from 'react'
 import { useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Checkbox } from "@/components/ui/checkbox"
+import { Cloudinary } from '@cloudinary/url-gen/index';
 
 const TripDetails = () => {
+
+
+    const cld = new Cloudinary({
+        cloud: {
+            cloudName: 'uhinvyru'
+        }
+    });
+
 
     const [dependency, setDependency] = React.useState(0);
 
@@ -55,7 +64,7 @@ const TripDetails = () => {
 
                 setDependency(dependency + 1);
             }else{
-                toast.error( response.message || "Failed to add expense");
+                toast.error( response.data.message || "Failed to add expense");
             }
         }catch(error){
             toast.error( error.message || "Failed to add expense");
@@ -93,6 +102,23 @@ const TripDetails = () => {
                 </Card>
 
                 <InviteForm tripId={tripId} />
+                
+                <card>
+                    <cardHeader>
+                     
+                     <CardTitle>Upload</CardTitle>
+
+                        </cardHeader>  
+                        <CardContent>
+                            <input type="file" onChange=
+                            {handleUpload}/>
+                        </CardContent>
+                        <cardFooter>
+                            <Button className={"w-full"} onClick={onImageSubmit} >Upload</Button>
+
+                        </cardFooter>
+              </card>
+
             </div>
 
         </section>

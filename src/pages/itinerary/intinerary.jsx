@@ -84,7 +84,7 @@ const Itinerary = () => {
         </CardContent>
 
         <CardFooter>
-          <p>Card Footer</p>
+          <p>list of all itineraries</p>
         </CardFooter>
       </Card>
 
