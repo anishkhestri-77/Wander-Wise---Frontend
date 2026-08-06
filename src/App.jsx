@@ -19,6 +19,7 @@ import AddItinerary from './pages/itinerary/AddItinerary'
 import ItineraryDetails from './pages/itinerary/ItineraryDetails'
 
 import EditItinerary from './pages/itinerary/EditItinerary'
+import Contact from './pages/Contact'
  
 
 const App = () => {
@@ -58,6 +59,8 @@ const  ProtectedRoutes = ()=>{
         <Route path="/about" element={<About />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} /> 
+        <Route path="/contact" element={<Contact />} /> 
+       
 
         <Route element = {<ProtectedRoutes />}>
 
@@ -73,6 +76,7 @@ const  ProtectedRoutes = ()=>{
             <Route path="/itinerary" element={<Itinerary/>} />
             <Route path="/itinerary/add/:tripId" element={<AddItinerary />} />
              <Route path="/itinerary/:tripId" element={<ItineraryDetails/>} />
+            <Route path="/itinerary/edit/:tripId/:itineraryId" element={<EditItinerary />} />
             <Route path="/itinerary/edit/:tripId/:itineraryId" element={<EditItinerary />} />
              
 
